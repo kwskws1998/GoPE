@@ -53,7 +53,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--limit", type=int, default=-1)
     parser.add_argument("--num-samples", type=int, default=8)
-    parser.add_argument("--generation-batch-size", type=int, default=8)
+    parser.add_argument("--generation-batch-size", type=int, default=32)
     parser.add_argument("--temperature", type=float, default=0.6)
     parser.add_argument("--top-p", type=float, default=0.95)
     parser.add_argument("--max-new-tokens", type=int, default=256)
@@ -86,6 +86,7 @@ def main() -> None:
     tokenizer, model, is_encoder_decoder = load_lm(args.model_name, local_files_only=local_files_only, device=device)
 
     rows = []
+    pending_jobs = []
     predictions_path = args.output_dir / "predictions.csv"
     with predictions_path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=PREDICTION_FIELDS)
@@ -107,43 +108,52 @@ def main() -> None:
                     prefix_lorem_min_words=args.prefix_lorem_min_words,
                     prefix_lorem_max_words=args.prefix_lorem_max_words,
                 )
-                for sample_start in range(0, args.num_samples, args.generation_batch_size):
-                    sample_indices = list(
-                        range(sample_start, min(sample_start + args.generation_batch_size, args.num_samples))
-                    )
-                    batch_seed = args.seed + item_index * 1009 + sample_start * 9176 + stable_variant_offset(variant)
-                    raw_outputs = generate_text_batch(
-                        prompts=[prompt] * len(sample_indices),
-                        tokenizer=tokenizer,
-                        model=model,
-                        is_encoder_decoder=is_encoder_decoder,
-                        max_new_tokens=args.max_new_tokens,
-                        temperature=args.temperature,
-                        top_p=args.top_p,
-                        seed=batch_seed,
-                        device=device,
-                    )
-                    for sample_index, raw_output in zip(sample_indices, raw_outputs, strict=True):
-                        prediction = parse_prediction(raw_output, item["task_type"])
-                        row = {
+                for sample_index in range(args.num_samples):
+                    sample_seed = args.seed + item_index * 1009 + sample_index * 9176 + stable_variant_offset(variant)
+                    pending_jobs.append(
+                        {
                             "id": item["id"],
                             "variant": variant,
                             "sample_index": sample_index,
                             "task_type": item["task_type"],
                             "answer": str(item["answer"]),
-                            "prediction": prediction,
-                            "correct": int(is_correct(prediction, str(item["answer"]), item["task_type"])),
-                            "raw_output": raw_output,
                             "gaze_feature": args.gaze_feature,
                             "top_gaze_words": " | ".join(row.word for row in top_gaze_rows),
                             "top_gaze_values": " | ".join(
                                 f"{row.features.get(args.gaze_feature, float('nan')):.3f}" for row in top_gaze_rows
                             ),
                             "prompt": prompt,
+                            "seed": sample_seed,
                         }
-                        rows.append(row)
-                        writer.writerow(row)
-                    handle.flush()
+                    )
+                    if len(pending_jobs) >= args.generation_batch_size:
+                        flush_generation_batch(
+                            pending_jobs=pending_jobs,
+                            rows=rows,
+                            writer=writer,
+                            handle=handle,
+                            tokenizer=tokenizer,
+                            model=model,
+                            is_encoder_decoder=is_encoder_decoder,
+                            max_new_tokens=args.max_new_tokens,
+                            temperature=args.temperature,
+                            top_p=args.top_p,
+                            device=device,
+                        )
+
+        flush_generation_batch(
+            pending_jobs=pending_jobs,
+            rows=rows,
+            writer=writer,
+            handle=handle,
+            tokenizer=tokenizer,
+            model=model,
+            is_encoder_decoder=is_encoder_decoder,
+            max_new_tokens=args.max_new_tokens,
+            temperature=args.temperature,
+            top_p=args.top_p,
+            device=device,
+        )
 
     write_outputs(args.output_dir, rows)
     print(json.dumps(summarize_rows(rows), indent=2))
@@ -231,6 +241,59 @@ def generate_text_batch(
         tokenizer.decode(output_ids[index, input_width:], skip_special_tokens=True).strip()
         for index in range(output_ids.shape[0])
     ]
+
+
+def flush_generation_batch(
+    pending_jobs: list[dict],
+    rows: list[dict],
+    writer: csv.DictWriter,
+    handle,
+    tokenizer,
+    model,
+    is_encoder_decoder: bool,
+    max_new_tokens: int,
+    temperature: float,
+    top_p: float,
+    device: torch.device,
+) -> None:
+    if not pending_jobs:
+        return
+    batch_jobs = pending_jobs[:]
+    pending_jobs.clear()
+    raw_outputs = generate_text_batch(
+        prompts=[job["prompt"] for job in batch_jobs],
+        tokenizer=tokenizer,
+        model=model,
+        is_encoder_decoder=is_encoder_decoder,
+        max_new_tokens=max_new_tokens,
+        temperature=temperature,
+        top_p=top_p,
+        seed=int(batch_jobs[0]["seed"]),
+        device=device,
+    )
+    for job, raw_output in zip(batch_jobs, raw_outputs, strict=True):
+        prediction = parse_prediction(raw_output, job["task_type"])
+        row = {
+            key: job[key]
+            for key in [
+                "id",
+                "variant",
+                "sample_index",
+                "task_type",
+                "answer",
+                "gaze_feature",
+                "top_gaze_words",
+                "top_gaze_values",
+                "prompt",
+            ]
+        }
+        row["prediction"] = prediction
+        row["correct"] = int(is_correct(prediction, job["answer"], job["task_type"]))
+        row["raw_output"] = raw_output
+        row = {field: row[field] for field in PREDICTION_FIELDS}
+        rows.append(row)
+        writer.writerow(row)
+    handle.flush()
 
 
 def stable_variant_offset(variant: str) -> int:
