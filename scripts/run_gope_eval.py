@@ -25,6 +25,21 @@ from gope_local.et_predictor import FEATURE_NAMES, HeuristicETPredictor, SkboyET
 from gope_local.eval_utils import is_correct, parse_prediction, summarize_rows
 from gope_local.prompts import build_prompt
 
+PREDICTION_FIELDS = [
+    "id",
+    "variant",
+    "sample_index",
+    "task_type",
+    "answer",
+    "prediction",
+    "correct",
+    "raw_output",
+    "gaze_feature",
+    "top_gaze_words",
+    "top_gaze_values",
+    "prompt",
+]
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run GoPE-local inference screening.")
@@ -38,6 +53,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--limit", type=int, default=-1)
     parser.add_argument("--num-samples", type=int, default=8)
+    parser.add_argument("--generation-batch-size", type=int, default=8)
     parser.add_argument("--temperature", type=float, default=0.6)
     parser.add_argument("--top-p", type=float, default=0.95)
     parser.add_argument("--max-new-tokens", type=int, default=256)
@@ -61,6 +77,7 @@ def main() -> None:
     local_files_only = not args.allow_downloads
     device = resolve_device(args.device)
     args.resolved_device = str(device)
+    write_run_config(args.output_dir, args)
     tasks = load_jsonl(args.task_file)
     if args.limit > 0:
         tasks = tasks[: args.limit]
@@ -69,56 +86,66 @@ def main() -> None:
     tokenizer, model, is_encoder_decoder = load_lm(args.model_name, local_files_only=local_files_only, device=device)
 
     rows = []
-    for item_index, item in enumerate(tasks):
-        item.setdefault("task_type", "mcq" if item.get("choices") else "freeform")
-        gaze_rows = gaze_predictor.predict_words(item["question"])
-        top_gaze_rows = top_feature_words(gaze_rows, feature_name=args.gaze_feature, top_k=args.top_k_gaze)
-        for variant in args.variants:
-            prompt = build_prompt(
-                item=item,
-                variant=variant,
-                top_gaze_rows=top_gaze_rows,
-                feature_name=args.gaze_feature,
-                seed=args.seed + item_index * 101 + stable_variant_offset(variant),
-                prompt_style=args.prompt_style,
-                local_lorem_words=args.local_lorem_words,
-                prefix_lorem_min_words=args.prefix_lorem_min_words,
-                prefix_lorem_max_words=args.prefix_lorem_max_words,
-            )
-            for sample_index in range(args.num_samples):
-                sample_seed = args.seed + item_index * 1009 + sample_index * 9176 + stable_variant_offset(variant)
-                raw_output = generate_text(
-                    prompt=prompt,
-                    tokenizer=tokenizer,
-                    model=model,
-                    is_encoder_decoder=is_encoder_decoder,
-                    max_new_tokens=args.max_new_tokens,
-                    temperature=args.temperature,
-                    top_p=args.top_p,
-                    seed=sample_seed,
-                    device=device,
+    predictions_path = args.output_dir / "predictions.csv"
+    with predictions_path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=PREDICTION_FIELDS)
+        writer.writeheader()
+        handle.flush()
+        for item_index, item in enumerate(tasks):
+            item.setdefault("task_type", "mcq" if item.get("choices") else "freeform")
+            gaze_rows = gaze_predictor.predict_words(item["question"])
+            top_gaze_rows = top_feature_words(gaze_rows, feature_name=args.gaze_feature, top_k=args.top_k_gaze)
+            for variant in args.variants:
+                prompt = build_prompt(
+                    item=item,
+                    variant=variant,
+                    top_gaze_rows=top_gaze_rows,
+                    feature_name=args.gaze_feature,
+                    seed=args.seed + item_index * 101 + stable_variant_offset(variant),
+                    prompt_style=args.prompt_style,
+                    local_lorem_words=args.local_lorem_words,
+                    prefix_lorem_min_words=args.prefix_lorem_min_words,
+                    prefix_lorem_max_words=args.prefix_lorem_max_words,
                 )
-                prediction = parse_prediction(raw_output, item["task_type"])
-                rows.append(
-                    {
-                        "id": item["id"],
-                        "variant": variant,
-                        "sample_index": sample_index,
-                        "task_type": item["task_type"],
-                        "answer": str(item["answer"]),
-                        "prediction": prediction,
-                        "correct": int(is_correct(prediction, str(item["answer"]), item["task_type"])),
-                        "raw_output": raw_output,
-                        "gaze_feature": args.gaze_feature,
-                        "top_gaze_words": " | ".join(row.word for row in top_gaze_rows),
-                        "top_gaze_values": " | ".join(
-                            f"{row.features.get(args.gaze_feature, float('nan')):.3f}" for row in top_gaze_rows
-                        ),
-                        "prompt": prompt,
-                    }
-                )
+                for sample_start in range(0, args.num_samples, args.generation_batch_size):
+                    sample_indices = list(
+                        range(sample_start, min(sample_start + args.generation_batch_size, args.num_samples))
+                    )
+                    batch_seed = args.seed + item_index * 1009 + sample_start * 9176 + stable_variant_offset(variant)
+                    raw_outputs = generate_text_batch(
+                        prompts=[prompt] * len(sample_indices),
+                        tokenizer=tokenizer,
+                        model=model,
+                        is_encoder_decoder=is_encoder_decoder,
+                        max_new_tokens=args.max_new_tokens,
+                        temperature=args.temperature,
+                        top_p=args.top_p,
+                        seed=batch_seed,
+                        device=device,
+                    )
+                    for sample_index, raw_output in zip(sample_indices, raw_outputs, strict=True):
+                        prediction = parse_prediction(raw_output, item["task_type"])
+                        row = {
+                            "id": item["id"],
+                            "variant": variant,
+                            "sample_index": sample_index,
+                            "task_type": item["task_type"],
+                            "answer": str(item["answer"]),
+                            "prediction": prediction,
+                            "correct": int(is_correct(prediction, str(item["answer"]), item["task_type"])),
+                            "raw_output": raw_output,
+                            "gaze_feature": args.gaze_feature,
+                            "top_gaze_words": " | ".join(row.word for row in top_gaze_rows),
+                            "top_gaze_values": " | ".join(
+                                f"{row.features.get(args.gaze_feature, float('nan')):.3f}" for row in top_gaze_rows
+                            ),
+                            "prompt": prompt,
+                        }
+                        rows.append(row)
+                        writer.writerow(row)
+                    handle.flush()
 
-    write_outputs(args.output_dir, rows, args)
+    write_outputs(args.output_dir, rows)
     print(json.dumps(summarize_rows(rows), indent=2))
 
 
@@ -160,13 +187,15 @@ def load_lm(model_name: str, local_files_only: bool, device: torch.device):
         is_encoder_decoder = False
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
+    if not is_encoder_decoder:
+        tokenizer.padding_side = "left"
     model.to(device)
     model.eval()
     return tokenizer, model, is_encoder_decoder
 
 
-def generate_text(
-    prompt: str,
+def generate_text_batch(
+    prompts: list[str],
     tokenizer,
     model,
     is_encoder_decoder: bool,
@@ -175,8 +204,8 @@ def generate_text(
     top_p: float,
     seed: int,
     device: torch.device,
-) -> str:
-    inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=2048)
+) -> list[str]:
+    inputs = tokenizer(prompts, return_tensors="pt", padding=True, truncation=True, max_length=2048)
     inputs = {key: value.to(device) for key, value in inputs.items()}
     do_sample = temperature > 0.0
     if do_sample:
@@ -193,26 +222,27 @@ def generate_text(
     if do_sample:
         kwargs["temperature"] = temperature
         kwargs["top_p"] = top_p
-    with torch.no_grad():
+    with torch.inference_mode():
         output_ids = model.generate(**kwargs)
     if is_encoder_decoder:
-        return tokenizer.decode(output_ids[0], skip_special_tokens=True).strip()
-    return tokenizer.decode(output_ids[0, inputs["input_ids"].shape[1] :], skip_special_tokens=True).strip()
+        return tokenizer.batch_decode(output_ids, skip_special_tokens=True)
+    input_width = inputs["input_ids"].shape[1]
+    return [
+        tokenizer.decode(output_ids[index, input_width:], skip_special_tokens=True).strip()
+        for index in range(output_ids.shape[0])
+    ]
 
 
 def stable_variant_offset(variant: str) -> int:
     return sum((idx + 1) * ord(ch) for idx, ch in enumerate(variant))
 
 
-def write_outputs(output_dir: Path, rows: list[dict], args: argparse.Namespace) -> None:
-    predictions_path = output_dir / "predictions.csv"
-    if rows:
-        with predictions_path.open("w", encoding="utf-8", newline="") as handle:
-            writer = csv.DictWriter(handle, fieldnames=list(rows[0].keys()))
-            writer.writeheader()
-            writer.writerows(rows)
+def write_outputs(output_dir: Path, rows: list[dict]) -> None:
     summary = summarize_rows(rows)
     (output_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+
+
+def write_run_config(output_dir: Path, args: argparse.Namespace) -> None:
     config = vars(args).copy()
     for key in ["task_file", "output_dir"]:
         config[key] = str(config[key])
