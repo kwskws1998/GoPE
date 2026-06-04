@@ -1,0 +1,27 @@
+{
+  "task_file": "gope_local_experiments/data/toy.jsonl",
+  "output_dir": "gope_local_experiments/artifacts/smoke_qwen05b_toy",
+  "model_name": "Qwen/Qwen2.5-0.5B-Instruct",
+  "variants": [
+    "baseline",
+    "lope_prefix",
+    "gope_local",
+    "random_local"
+  ],
+  "limit": 4,
+  "num_samples": 2,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "max_new_tokens": 8,
+  "prompt_style": "direct",
+  "gaze_feature": "TRT",
+  "top_k_gaze": 5,
+  "local_lorem_words": 6,
+  "prefix_lorem_min_words": 100,
+  "prefix_lorem_max_words": 300,
+  "seed": 13,
+  "device": "auto",
+  "allow_downloads": false,
+  "mock_gaze": false,
+  "resolved_device": "cpu"
+}

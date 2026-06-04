@@ -1,0 +1,42 @@
+{
+  "baseline": {
+    "n_items": 4,
+    "n_samples": 8,
+    "sample_accuracy": 0.875,
+    "acc_at_1": 0.75,
+    "pass_at_k": 1.0,
+    "majority_at_k": 0.75,
+    "correct_samples": 7,
+    "k": 2
+  },
+  "lope_prefix": {
+    "n_items": 4,
+    "n_samples": 8,
+    "sample_accuracy": 0.875,
+    "acc_at_1": 0.75,
+    "pass_at_k": 1.0,
+    "majority_at_k": 0.75,
+    "correct_samples": 7,
+    "k": 2
+  },
+  "gope_local": {
+    "n_items": 4,
+    "n_samples": 8,
+    "sample_accuracy": 0.75,
+    "acc_at_1": 0.75,
+    "pass_at_k": 0.75,
+    "majority_at_k": 0.75,
+    "correct_samples": 6,
+    "k": 2
+  },
+  "random_local": {
+    "n_items": 4,
+    "n_samples": 8,
+    "sample_accuracy": 0.75,
+    "acc_at_1": 0.5,
+    "pass_at_k": 1.0,
+    "majority_at_k": 0.5,
+    "correct_samples": 6,
+    "k": 2
+  }
+}

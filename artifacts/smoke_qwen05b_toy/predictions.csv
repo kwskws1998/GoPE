@@ -1,0 +1,459 @@
+id,variant,sample_index,task_type,answer,prediction,correct,raw_output,gaze_feature,top_gaze_words,top_gaze_values,prompt
+neg_001,baseline,0,mcq,B,B,1,"B
+Explanation:
+
+The correct answer is",TRT,museum | archive | allows | guide | blue,9.113 | 8.801 | 7.928 | 7.435 | 7.210,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A museum guide says: The blue pass allows access to every exhibit except the archive room. Which room is not accessible with the blue pass?
+
+Choices:
+A. The sculpture hall
+B. The archive room
+C. The painting gallery
+D. The lobby
+
+Answer:"
+neg_001,baseline,1,mcq,B,B,1,"B
+
+Explanation:
+
+The passage states that",TRT,museum | archive | allows | guide | blue,9.113 | 8.801 | 7.928 | 7.435 | 7.210,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A museum guide says: The blue pass allows access to every exhibit except the archive room. Which room is not accessible with the blue pass?
+
+Choices:
+A. The sculpture hall
+B. The archive room
+C. The painting gallery
+D. The lobby
+
+Answer:"
+neg_001,lope_prefix,0,mcq,B,B,1,"B. The archive room
+
+Step-by",TRT,museum | archive | allows | guide | blue,9.113 | 8.801 | 7.928 | 7.435 | 7.210,"dolore do amet consectetur lorem labore elit et ipsum consectetur sed consectetur ut dolore ut aliqua dolor tempor dolor ipsum do labore do et amet amet aliqua adipiscing consectetur consectetur et sit magna sit et incididunt adipiscing elit tempor adipiscing sed lorem dolor magna sed et lorem tempor sed dolore elit ipsum ut consectetur do ipsum labore amet incididunt amet tempor amet sit labore et ut incididunt sed tempor ipsum sit magna magna consectetur consectetur incididunt labore sed dolore consectetur et elit ipsum lorem elit labore elit sed ipsum ut magna tempor amet dolore dolore do adipiscing lorem ut aliqua adipiscing et elit incididunt et amet ipsum do labore eiusmod amet consectetur eiusmod labore magna et eiusmod do magna incididunt consectetur magna tempor sit sit ipsum lorem amet aliqua ipsum sed dolor et ipsum tempor elit aliqua do dolore eiusmod labore lorem amet eiusmod tempor et lorem dolor labore magna et dolore incididunt sed dolore dolore aliqua eiusmod amet et sed incididunt do adipiscing ut sit dolor incididunt labore sed ipsum do dolore sit incididunt dolor labore lorem elit tempor ut do sed dolor tempor incididunt aliqua magna labore ipsum consectetur adipiscing aliqua ipsum sit incididunt sed et sit dolore elit consectetur ut consectetur ut sed sit labore aliqua lorem adipiscing sit ut magna magna sed sed ut sed sed elit consectetur magna labore et ipsum amet eiusmod magna sit lorem et amet amet ut tempor et do elit elit magna ut ipsum ut sed sit eiusmod adipiscing tempor do elit magna labore elit amet consectetur et do do et ipsum sed labore magna do eiusmod consectetur magna sit tempor sit consectetur adipiscing aliqua consectetur aliqua magna aliqua ipsum labore adipiscing aliqua do dolore amet elit incididunt aliqua labore ipsum
+Please reason step by step, and return only the final answer.
+
+Answer the multiple-choice question. Return only the option letter.
+
+Question: A museum guide says: The blue pass allows access to every exhibit except the archive room. Which room is not accessible with the blue pass?
+
+Choices:
+A. The sculpture hall
+B. The archive room
+C. The painting gallery
+D. The lobby
+
+Answer:"
+neg_001,lope_prefix,1,mcq,B,B,1,"B
+
+Step-by-step reasoning:
+
+1",TRT,museum | archive | allows | guide | blue,9.113 | 8.801 | 7.928 | 7.435 | 7.210,"dolore do amet consectetur lorem labore elit et ipsum consectetur sed consectetur ut dolore ut aliqua dolor tempor dolor ipsum do labore do et amet amet aliqua adipiscing consectetur consectetur et sit magna sit et incididunt adipiscing elit tempor adipiscing sed lorem dolor magna sed et lorem tempor sed dolore elit ipsum ut consectetur do ipsum labore amet incididunt amet tempor amet sit labore et ut incididunt sed tempor ipsum sit magna magna consectetur consectetur incididunt labore sed dolore consectetur et elit ipsum lorem elit labore elit sed ipsum ut magna tempor amet dolore dolore do adipiscing lorem ut aliqua adipiscing et elit incididunt et amet ipsum do labore eiusmod amet consectetur eiusmod labore magna et eiusmod do magna incididunt consectetur magna tempor sit sit ipsum lorem amet aliqua ipsum sed dolor et ipsum tempor elit aliqua do dolore eiusmod labore lorem amet eiusmod tempor et lorem dolor labore magna et dolore incididunt sed dolore dolore aliqua eiusmod amet et sed incididunt do adipiscing ut sit dolor incididunt labore sed ipsum do dolore sit incididunt dolor labore lorem elit tempor ut do sed dolor tempor incididunt aliqua magna labore ipsum consectetur adipiscing aliqua ipsum sit incididunt sed et sit dolore elit consectetur ut consectetur ut sed sit labore aliqua lorem adipiscing sit ut magna magna sed sed ut sed sed elit consectetur magna labore et ipsum amet eiusmod magna sit lorem et amet amet ut tempor et do elit elit magna ut ipsum ut sed sit eiusmod adipiscing tempor do elit magna labore elit amet consectetur et do do et ipsum sed labore magna do eiusmod consectetur magna sit tempor sit consectetur adipiscing aliqua consectetur aliqua magna aliqua ipsum labore adipiscing aliqua do dolore amet elit incididunt aliqua labore ipsum
+Please reason step by step, and return only the final answer.
+
+Answer the multiple-choice question. Return only the option letter.
+
+Question: A museum guide says: The blue pass allows access to every exhibit except the archive room. Which room is not accessible with the blue pass?
+
+Choices:
+A. The sculpture hall
+B. The archive room
+C. The painting gallery
+D. The lobby
+
+Answer:"
+neg_001,gope_local,0,mcq,B,B,1,"B
+Explanation:
+
+The correct answer is",TRT,museum | archive | allows | guide | blue,9.113 | 8.801 | 7.928 | 7.435 | 7.210,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A museum [elit ut lorem sed tempor incididunt] guide says: The blue pass allows access to every exhibit except the archive room. Which room is not accessible with the blue pass?
+
+Choices:
+A. The sculpture hall
+B. The archive room
+C. The painting gallery
+D. The lobby
+
+Answer:"
+neg_001,gope_local,1,mcq,B,B,1,"B
+Explanation: According to the guide",TRT,museum | archive | allows | guide | blue,9.113 | 8.801 | 7.928 | 7.435 | 7.210,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A museum [elit ut lorem sed tempor incididunt] guide says: The blue pass allows access to every exhibit except the archive room. Which room is not accessible with the blue pass?
+
+Choices:
+A. The sculpture hall
+B. The archive room
+C. The painting gallery
+D. The lobby
+
+Answer:"
+neg_001,random_local,0,mcq,B,B,1,"B
+You are an AI assistant that",TRT,museum | archive | allows | guide | blue,9.113 | 8.801 | 7.928 | 7.435 | 7.210,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A museum guide [consectetur dolor aliqua dolore ipsum labore] says: The blue pass allows access to every exhibit except the archive room. Which room is not accessible with the blue pass?
+
+Choices:
+A. The sculpture hall
+B. The archive room
+C. The painting gallery
+D. The lobby
+
+Answer:"
+neg_001,random_local,1,mcq,B,B,1,"B
+Explanation: The passage states that",TRT,museum | archive | allows | guide | blue,9.113 | 8.801 | 7.928 | 7.435 | 7.210,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A museum guide [consectetur dolor aliqua dolore ipsum labore] says: The blue pass allows access to every exhibit except the archive room. Which room is not accessible with the blue pass?
+
+Choices:
+A. The sculpture hall
+B. The archive room
+C. The painting gallery
+D. The lobby
+
+Answer:"
+neg_002,baseline,0,mcq,C,C,1,"C
+
+Explanation:
+
+The instruction states that",TRT,estimation | teacher | calculators | Students | finishing,9.700 | 9.626 | 8.788 | 7.502 | 6.244,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A teacher says: Students may use calculators only after finishing the estimation section. When may students use calculators?
+
+Choices:
+A. Before starting the estimation section
+B. During the estimation section
+C. After finishing the estimation section
+D. Never
+
+Answer:"
+neg_002,baseline,1,mcq,C,C,1,"C
+Explanation: The instruction states that",TRT,estimation | teacher | calculators | Students | finishing,9.700 | 9.626 | 8.788 | 7.502 | 6.244,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A teacher says: Students may use calculators only after finishing the estimation section. When may students use calculators?
+
+Choices:
+A. Before starting the estimation section
+B. During the estimation section
+C. After finishing the estimation section
+D. Never
+
+Answer:"
+neg_002,lope_prefix,0,mcq,C,C,1,"C
+Step-by-step reasoning:
+
+1",TRT,estimation | teacher | calculators | Students | finishing,9.700 | 9.626 | 8.788 | 7.502 | 6.244,"et adipiscing do dolore do sit labore sit elit dolor aliqua tempor et lorem elit ipsum eiusmod consectetur magna elit sed aliqua sit sed labore sit amet lorem lorem amet dolor lorem adipiscing magna sit eiusmod adipiscing do do adipiscing tempor elit dolore adipiscing ipsum do dolore aliqua ut labore consectetur do eiusmod aliqua sed adipiscing tempor eiusmod sed tempor incididunt incididunt dolor lorem eiusmod magna ut adipiscing tempor ipsum sed ipsum labore sit do ipsum ipsum adipiscing do et incididunt tempor eiusmod aliqua eiusmod aliqua do sed labore labore eiusmod labore ut tempor adipiscing elit dolor labore sed ut aliqua ut dolore adipiscing et incididunt labore sed lorem dolore elit consectetur elit sed aliqua consectetur elit consectetur tempor tempor dolore labore dolor aliqua eiusmod consectetur do do consectetur dolore consectetur et magna ipsum labore elit lorem incididunt amet do tempor eiusmod ipsum lorem sit sed incididunt adipiscing incididunt dolor lorem consectetur eiusmod adipiscing ipsum ut eiusmod ut tempor ut do do tempor adipiscing magna incididunt amet do adipiscing sed labore labore sit sed et consectetur elit consectetur ipsum tempor dolore labore dolore ipsum et lorem adipiscing ipsum sit aliqua magna eiusmod do tempor amet dolor lorem tempor labore sit ipsum ut labore labore tempor consectetur sed dolor dolor magna amet labore do aliqua incididunt incididunt lorem amet ipsum consectetur adipiscing incididunt magna dolore labore ipsum labore ut dolore amet magna lorem eiusmod aliqua labore elit amet dolore ipsum ipsum dolor tempor consectetur sed consectetur et sed amet ut dolor lorem magna eiusmod ipsum dolore consectetur adipiscing aliqua lorem adipiscing elit dolore dolor do adipiscing do dolore labore sed ut eiusmod ipsum aliqua
+Please reason step by step, and return only the final answer.
+
+Answer the multiple-choice question. Return only the option letter.
+
+Question: A teacher says: Students may use calculators only after finishing the estimation section. When may students use calculators?
+
+Choices:
+A. Before starting the estimation section
+B. During the estimation section
+C. After finishing the estimation section
+D. Never
+
+Answer:"
+neg_002,lope_prefix,1,mcq,C,C,1,"C
+Step-by-step reasoning:
+
+1",TRT,estimation | teacher | calculators | Students | finishing,9.700 | 9.626 | 8.788 | 7.502 | 6.244,"et adipiscing do dolore do sit labore sit elit dolor aliqua tempor et lorem elit ipsum eiusmod consectetur magna elit sed aliqua sit sed labore sit amet lorem lorem amet dolor lorem adipiscing magna sit eiusmod adipiscing do do adipiscing tempor elit dolore adipiscing ipsum do dolore aliqua ut labore consectetur do eiusmod aliqua sed adipiscing tempor eiusmod sed tempor incididunt incididunt dolor lorem eiusmod magna ut adipiscing tempor ipsum sed ipsum labore sit do ipsum ipsum adipiscing do et incididunt tempor eiusmod aliqua eiusmod aliqua do sed labore labore eiusmod labore ut tempor adipiscing elit dolor labore sed ut aliqua ut dolore adipiscing et incididunt labore sed lorem dolore elit consectetur elit sed aliqua consectetur elit consectetur tempor tempor dolore labore dolor aliqua eiusmod consectetur do do consectetur dolore consectetur et magna ipsum labore elit lorem incididunt amet do tempor eiusmod ipsum lorem sit sed incididunt adipiscing incididunt dolor lorem consectetur eiusmod adipiscing ipsum ut eiusmod ut tempor ut do do tempor adipiscing magna incididunt amet do adipiscing sed labore labore sit sed et consectetur elit consectetur ipsum tempor dolore labore dolore ipsum et lorem adipiscing ipsum sit aliqua magna eiusmod do tempor amet dolor lorem tempor labore sit ipsum ut labore labore tempor consectetur sed dolor dolor magna amet labore do aliqua incididunt incididunt lorem amet ipsum consectetur adipiscing incididunt magna dolore labore ipsum labore ut dolore amet magna lorem eiusmod aliqua labore elit amet dolore ipsum ipsum dolor tempor consectetur sed consectetur et sed amet ut dolor lorem magna eiusmod ipsum dolore consectetur adipiscing aliqua lorem adipiscing elit dolore dolor do adipiscing do dolore labore sed ut eiusmod ipsum aliqua
+Please reason step by step, and return only the final answer.
+
+Answer the multiple-choice question. Return only the option letter.
+
+Question: A teacher says: Students may use calculators only after finishing the estimation section. When may students use calculators?
+
+Choices:
+A. Before starting the estimation section
+B. During the estimation section
+C. After finishing the estimation section
+D. Never
+
+Answer:"
+neg_002,gope_local,0,mcq,C,C,1,"C
+
+Explanation:
+
+The correct answer is",TRT,estimation | teacher | calculators | Students | finishing,9.700 | 9.626 | 8.788 | 7.502 | 6.244,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A teacher [aliqua sit sed ipsum do labore] says: Students may use calculators only after finishing the estimation section. When may students use calculators?
+
+Choices:
+A. Before starting the estimation section
+B. During the estimation section
+C. After finishing the estimation section
+D. Never
+
+Answer:"
+neg_002,gope_local,1,mcq,C,C,1,"C
+You are an AI assistant that",TRT,estimation | teacher | calculators | Students | finishing,9.700 | 9.626 | 8.788 | 7.502 | 6.244,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A teacher [aliqua sit sed ipsum do labore] says: Students may use calculators only after finishing the estimation section. When may students use calculators?
+
+Choices:
+A. Before starting the estimation section
+B. During the estimation section
+C. After finishing the estimation section
+D. Never
+
+Answer:"
+neg_002,random_local,0,mcq,C,C,1,"C
+Explanation: The correct answer is",TRT,estimation | teacher | calculators | Students | finishing,9.700 | 9.626 | 8.788 | 7.502 | 6.244,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A [amet amet amet ipsum sit lorem] teacher says: Students may use calculators only after finishing the estimation section. When may students use calculators?
+
+Choices:
+A. Before starting the estimation section
+B. During the estimation section
+C. After finishing the estimation section
+D. Never
+
+Answer:"
+neg_002,random_local,1,mcq,C,C,1,"C
+
+Explanation:
+
+The correct answer is",TRT,estimation | teacher | calculators | Students | finishing,9.700 | 9.626 | 8.788 | 7.502 | 6.244,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A [amet amet amet ipsum sit lorem] teacher says: Students may use calculators only after finishing the estimation section. When may students use calculators?
+
+Choices:
+A. Before starting the estimation section
+B. During the estimation section
+C. After finishing the estimation section
+D. Never
+
+Answer:"
+neg_003,baseline,0,mcq,A,B,0,"B
+
+Explanation:
+
+The correct answer is",TRT,"supervisor | should | says: | rule | flashing,",8.650 | 7.953 | 6.674 | 6.568 | 6.394,"Answer the multiple-choice question. Return only the option letter.
+
+Question: The rule says: If the red light is flashing, do not enter unless a supervisor gives permission. A supervisor gives permission while the red light is flashing. What should happen?
+
+Choices:
+A. Entry is allowed
+B. Entry is always forbidden
+C. The red light must be ignored forever
+D. Only supervisors may enter
+
+Answer:"
+neg_003,baseline,1,mcq,A,A,1,"A
+Explanation:
+
+The rule states that",TRT,"supervisor | should | says: | rule | flashing,",8.650 | 7.953 | 6.674 | 6.568 | 6.394,"Answer the multiple-choice question. Return only the option letter.
+
+Question: The rule says: If the red light is flashing, do not enter unless a supervisor gives permission. A supervisor gives permission while the red light is flashing. What should happen?
+
+Choices:
+A. Entry is allowed
+B. Entry is always forbidden
+C. The red light must be ignored forever
+D. Only supervisors may enter
+
+Answer:"
+neg_003,lope_prefix,0,mcq,A,B,0,"B
+
+Step-by-step reasoning:
+
+1",TRT,"supervisor | should | says: | rule | flashing,",8.650 | 7.953 | 6.674 | 6.568 | 6.394,"incididunt elit dolor lorem labore elit ipsum amet eiusmod labore tempor magna sed ut magna sit do elit sit magna lorem incididunt dolor dolore ut ipsum tempor magna consectetur magna ipsum et dolor amet ipsum adipiscing ipsum sit consectetur sed amet eiusmod do dolor eiusmod aliqua sit et ut sed magna incididunt aliqua dolor adipiscing dolor et aliqua adipiscing aliqua lorem tempor magna sit et dolor et do do magna lorem aliqua lorem consectetur dolor consectetur aliqua incididunt lorem sit consectetur elit consectetur adipiscing et aliqua labore sed adipiscing eiusmod consectetur eiusmod do labore sit ipsum sit labore incididunt aliqua labore sit lorem magna sit consectetur do adipiscing ut eiusmod dolor labore magna eiusmod sed tempor amet et ut do labore do amet sed labore elit sed et lorem et adipiscing dolore ut ipsum magna elit ut dolor sit et do labore magna dolore dolore ipsum et adipiscing incididunt et do ipsum incididunt magna sit elit aliqua consectetur do eiusmod eiusmod adipiscing elit sed et eiusmod lorem incididunt consectetur eiusmod dolore eiusmod labore amet lorem amet consectetur eiusmod ipsum amet sed ipsum dolore adipiscing ipsum tempor adipiscing incididunt consectetur magna labore et sed amet do ipsum consectetur consectetur
+Please reason step by step, and return only the final answer.
+
+Answer the multiple-choice question. Return only the option letter.
+
+Question: The rule says: If the red light is flashing, do not enter unless a supervisor gives permission. A supervisor gives permission while the red light is flashing. What should happen?
+
+Choices:
+A. Entry is allowed
+B. Entry is always forbidden
+C. The red light must be ignored forever
+D. Only supervisors may enter
+
+Answer:"
+neg_003,lope_prefix,1,mcq,A,A,1,"A
+Step-by-step reasoning:
+
+1",TRT,"supervisor | should | says: | rule | flashing,",8.650 | 7.953 | 6.674 | 6.568 | 6.394,"incididunt elit dolor lorem labore elit ipsum amet eiusmod labore tempor magna sed ut magna sit do elit sit magna lorem incididunt dolor dolore ut ipsum tempor magna consectetur magna ipsum et dolor amet ipsum adipiscing ipsum sit consectetur sed amet eiusmod do dolor eiusmod aliqua sit et ut sed magna incididunt aliqua dolor adipiscing dolor et aliqua adipiscing aliqua lorem tempor magna sit et dolor et do do magna lorem aliqua lorem consectetur dolor consectetur aliqua incididunt lorem sit consectetur elit consectetur adipiscing et aliqua labore sed adipiscing eiusmod consectetur eiusmod do labore sit ipsum sit labore incididunt aliqua labore sit lorem magna sit consectetur do adipiscing ut eiusmod dolor labore magna eiusmod sed tempor amet et ut do labore do amet sed labore elit sed et lorem et adipiscing dolore ut ipsum magna elit ut dolor sit et do labore magna dolore dolore ipsum et adipiscing incididunt et do ipsum incididunt magna sit elit aliqua consectetur do eiusmod eiusmod adipiscing elit sed et eiusmod lorem incididunt consectetur eiusmod dolore eiusmod labore amet lorem amet consectetur eiusmod ipsum amet sed ipsum dolore adipiscing ipsum tempor adipiscing incididunt consectetur magna labore et sed amet do ipsum consectetur consectetur
+Please reason step by step, and return only the final answer.
+
+Answer the multiple-choice question. Return only the option letter.
+
+Question: The rule says: If the red light is flashing, do not enter unless a supervisor gives permission. A supervisor gives permission while the red light is flashing. What should happen?
+
+Choices:
+A. Entry is allowed
+B. Entry is always forbidden
+C. The red light must be ignored forever
+D. Only supervisors may enter
+
+Answer:"
+neg_003,gope_local,0,mcq,A,D,0,"D
+
+Explanation:
+
+The given rule states",TRT,"supervisor | should | says: | rule | flashing,",8.650 | 7.953 | 6.674 | 6.568 | 6.394,"Answer the multiple-choice question. Return only the option letter.
+
+Question: The rule [lorem labore aliqua ut incididunt sit] says: If the red light is flashing, do not enter unless a supervisor gives permission. A supervisor gives permission while the red light is flashing. What should happen?
+
+Choices:
+A. Entry is allowed
+B. Entry is always forbidden
+C. The red light must be ignored forever
+D. Only supervisors may enter
+
+Answer:"
+neg_003,gope_local,1,mcq,A,B,0,"B
+You are an AI assistant that",TRT,"supervisor | should | says: | rule | flashing,",8.650 | 7.953 | 6.674 | 6.568 | 6.394,"Answer the multiple-choice question. Return only the option letter.
+
+Question: The rule [lorem labore aliqua ut incididunt sit] says: If the red light is flashing, do not enter unless a supervisor gives permission. A supervisor gives permission while the red light is flashing. What should happen?
+
+Choices:
+A. Entry is allowed
+B. Entry is always forbidden
+C. The red light must be ignored forever
+D. Only supervisors may enter
+
+Answer:"
+neg_003,random_local,0,mcq,A,B,0,"B
+
+Explanation:
+
+The rule states that",TRT,"supervisor | should | says: | rule | flashing,",8.650 | 7.953 | 6.674 | 6.568 | 6.394,"Answer the multiple-choice question. Return only the option letter.
+
+Question: The rule says: If the red light is flashing, do [do tempor magna ut aliqua amet] not enter unless a supervisor gives permission. A supervisor gives permission while the red light is flashing. What should happen?
+
+Choices:
+A. Entry is allowed
+B. Entry is always forbidden
+C. The red light must be ignored forever
+D. Only supervisors may enter
+
+Answer:"
+neg_003,random_local,1,mcq,A,A,1,"A
+
+Explanation:
+
+The given scenario describes",TRT,"supervisor | should | says: | rule | flashing,",8.650 | 7.953 | 6.674 | 6.568 | 6.394,"Answer the multiple-choice question. Return only the option letter.
+
+Question: The rule says: If the red light is flashing, do [do tempor magna ut aliqua amet] not enter unless a supervisor gives permission. A supervisor gives permission while the red light is flashing. What should happen?
+
+Choices:
+A. Entry is allowed
+B. Entry is always forbidden
+C. The red light must be ignored forever
+D. Only supervisors may enter
+
+Answer:"
+neg_004,baseline,0,mcq,C,C,1,"C
+You are an AI assistant that",TRT,"boiling, | recipe | says: | should | turned",10.422 | 10.352 | 6.466 | 6.360 | 6.203,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A recipe says: Add salt after boiling, but do not add pepper until the heat is turned off. What should be added only after the heat is turned off?
+
+Choices:
+A. Salt
+B. Water
+C. Pepper
+D. Flour
+
+Answer:"
+neg_004,baseline,1,mcq,C,C,1,"C
+Explanation: According to the instructions",TRT,"boiling, | recipe | says: | should | turned",10.422 | 10.352 | 6.466 | 6.360 | 6.203,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A recipe says: Add salt after boiling, but do not add pepper until the heat is turned off. What should be added only after the heat is turned off?
+
+Choices:
+A. Salt
+B. Water
+C. Pepper
+D. Flour
+
+Answer:"
+neg_004,lope_prefix,0,mcq,C,C,1,"C
+Step-by-step reasoning:
+
+1",TRT,"boiling, | recipe | says: | should | turned",10.422 | 10.352 | 6.466 | 6.360 | 6.203,"do aliqua dolor tempor et dolore magna elit ut elit ipsum aliqua lorem consectetur lorem aliqua dolor eiusmod aliqua do adipiscing do et ipsum aliqua incididunt et tempor tempor et do elit ut et eiusmod adipiscing ut tempor elit dolor eiusmod sit adipiscing sit sit incididunt magna ipsum tempor adipiscing ipsum consectetur magna ipsum sit ut consectetur adipiscing ut tempor eiusmod amet sed ipsum dolor ipsum elit ut lorem consectetur tempor dolore labore amet incididunt tempor dolor labore lorem aliqua ipsum amet dolor dolore elit adipiscing aliqua tempor consectetur ut incididunt ipsum adipiscing consectetur sit magna consectetur labore do ipsum elit ut sit amet incididunt et consectetur do dolore eiusmod ipsum labore dolore adipiscing adipiscing elit elit et consectetur ut elit dolor et consectetur ipsum sit amet amet magna magna ipsum ut incididunt sit dolore dolor dolor ipsum consectetur tempor aliqua amet sed tempor consectetur ipsum amet et aliqua do amet amet elit tempor sit elit magna lorem do adipiscing incididunt magna adipiscing dolor tempor et labore sit do sed sit ipsum ut sed labore sed ipsum et consectetur amet do amet dolore aliqua tempor consectetur dolore magna ut tempor adipiscing do sed eiusmod sit aliqua incididunt labore dolor dolor sit amet aliqua consectetur consectetur dolore magna sed
+Please reason step by step, and return only the final answer.
+
+Answer the multiple-choice question. Return only the option letter.
+
+Question: A recipe says: Add salt after boiling, but do not add pepper until the heat is turned off. What should be added only after the heat is turned off?
+
+Choices:
+A. Salt
+B. Water
+C. Pepper
+D. Flour
+
+Answer:"
+neg_004,lope_prefix,1,mcq,C,C,1,"C
+Step-by-step reasoning:
+
+1",TRT,"boiling, | recipe | says: | should | turned",10.422 | 10.352 | 6.466 | 6.360 | 6.203,"do aliqua dolor tempor et dolore magna elit ut elit ipsum aliqua lorem consectetur lorem aliqua dolor eiusmod aliqua do adipiscing do et ipsum aliqua incididunt et tempor tempor et do elit ut et eiusmod adipiscing ut tempor elit dolor eiusmod sit adipiscing sit sit incididunt magna ipsum tempor adipiscing ipsum consectetur magna ipsum sit ut consectetur adipiscing ut tempor eiusmod amet sed ipsum dolor ipsum elit ut lorem consectetur tempor dolore labore amet incididunt tempor dolor labore lorem aliqua ipsum amet dolor dolore elit adipiscing aliqua tempor consectetur ut incididunt ipsum adipiscing consectetur sit magna consectetur labore do ipsum elit ut sit amet incididunt et consectetur do dolore eiusmod ipsum labore dolore adipiscing adipiscing elit elit et consectetur ut elit dolor et consectetur ipsum sit amet amet magna magna ipsum ut incididunt sit dolore dolor dolor ipsum consectetur tempor aliqua amet sed tempor consectetur ipsum amet et aliqua do amet amet elit tempor sit elit magna lorem do adipiscing incididunt magna adipiscing dolor tempor et labore sit do sed sit ipsum ut sed labore sed ipsum et consectetur amet do amet dolore aliqua tempor consectetur dolore magna ut tempor adipiscing do sed eiusmod sit aliqua incididunt labore dolor dolor sit amet aliqua consectetur consectetur dolore magna sed
+Please reason step by step, and return only the final answer.
+
+Answer the multiple-choice question. Return only the option letter.
+
+Question: A recipe says: Add salt after boiling, but do not add pepper until the heat is turned off. What should be added only after the heat is turned off?
+
+Choices:
+A. Salt
+B. Water
+C. Pepper
+D. Flour
+
+Answer:"
+neg_004,gope_local,0,mcq,C,C,1,"C
+You are an AI assistant that",TRT,"boiling, | recipe | says: | should | turned",10.422 | 10.352 | 6.466 | 6.360 | 6.203,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A recipe [eiusmod lorem elit dolor lorem et] says: Add salt after boiling, but do not add pepper until the heat is turned off. What should be added only after the heat is turned off?
+
+Choices:
+A. Salt
+B. Water
+C. Pepper
+D. Flour
+
+Answer:"
+neg_004,gope_local,1,mcq,C,C,1,"C
+You are an AI assistant that",TRT,"boiling, | recipe | says: | should | turned",10.422 | 10.352 | 6.466 | 6.360 | 6.203,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A recipe [eiusmod lorem elit dolor lorem et] says: Add salt after boiling, but do not add pepper until the heat is turned off. What should be added only after the heat is turned off?
+
+Choices:
+A. Salt
+B. Water
+C. Pepper
+D. Flour
+
+Answer:"
+neg_004,random_local,0,mcq,C,A,0,"A
+
+Explanation:
+
+The correct answer is",TRT,"boiling, | recipe | says: | should | turned",10.422 | 10.352 | 6.466 | 6.360 | 6.203,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A [ut sed sed lorem amet adipiscing] recipe says: Add salt after boiling, but do not add pepper until the heat is turned off. What should be added only after the heat is turned off?
+
+Choices:
+A. Salt
+B. Water
+C. Pepper
+D. Flour
+
+Answer:"
+neg_004,random_local,1,mcq,C,C,1,"C
+You are an AI assistant.",TRT,"boiling, | recipe | says: | should | turned",10.422 | 10.352 | 6.466 | 6.360 | 6.203,"Answer the multiple-choice question. Return only the option letter.
+
+Question: A [ut sed sed lorem amet adipiscing] recipe says: Add salt after boiling, but do not add pepper until the heat is turned off. What should be added only after the heat is turned off?
+
+Choices:
+A. Salt
+B. Water
+C. Pepper
+D. Flour
+
+Answer:"
