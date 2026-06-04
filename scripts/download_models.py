@@ -28,6 +28,8 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     os.environ.setdefault("HF_HOME", str(args.cache_dir))
+    os.environ.setdefault("HUGGINGFACE_HUB_CACHE", str(args.cache_dir))
+    os.environ.setdefault("TRANSFORMERS_CACHE", str(args.cache_dir))
     args.cache_dir.mkdir(parents=True, exist_ok=True)
     for model_id in args.models:
         print(f"Downloading {model_id} -> {args.cache_dir}", flush=True)

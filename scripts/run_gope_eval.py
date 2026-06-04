@@ -9,7 +9,9 @@ import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-os.environ.setdefault("HF_HOME", str(PROJECT_ROOT / "artifacts" / "hf_cache"))
+CACHE_DIR = PROJECT_ROOT / "artifacts" / "hf_cache"
+os.environ.setdefault("HF_HOME", str(CACHE_DIR))
+os.environ.setdefault("HUGGINGFACE_HUB_CACHE", str(CACHE_DIR))
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 if "--allow-downloads" not in sys.argv:
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
